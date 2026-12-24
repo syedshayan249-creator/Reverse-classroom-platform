@@ -122,12 +122,12 @@ All routes except register/login need the header `Authorization: Bearer <token>`
 | GET `/api/progress` · GET `/api/progress/me` | teacher · student | progress |
 
 ## 8. How the Java project maps to the new one
-| Java (Swing + MySQL) | Web version (React + Node + MongoDB) |
+| Java (Swing + MySQL) | Web version (React + Node.js + local JSON database; MongoDB optional) |
 |---|---|
 | `db/DBConnection.java` + MySQL | `backend/config/db.js` + `backend/config/localStore.js` (local file database; MongoDB optional) |
 | `schema.sql` (7 tables) | collections, see `database/collections.md` (Questions are embedded in Quizzes) |
-| `dao/BaseDAO, UserDAO, MaterialDAO, QuizDAO, AssignmentDAO, ProgressDAO` | `backend/models/*.js` (same operations, now document-database queries) |
-| `model/User, Question` | plain JSON objects (no class needed in JavaScript) |
+| `dao/BaseDAO, UserDAO, MaterialDAO, QuizDAO, AssignmentDAO, ProgressDAO` | `backend/models/*.js` (same operations, using the configured local or MongoDB database) |
+| `model/User, Question` | plain JavaScript objects (no class needed for these data records) |
 | `util/Validator.java` | `backend/utils/validators.js` **and** checks in the React forms |
 | `util/PasswordUtil.java` (SHA-256) | `backend/utils/password.js` (same hash) |
 | `util/FileUtil.java` (copy to `uploads/`, open file) | `backend/utils/files.js`, multer upload, **Download** button |
